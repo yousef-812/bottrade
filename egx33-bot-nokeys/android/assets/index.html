@@ -1,0 +1,479 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0b1220">
+<title>محترف تداول EGX33 - الشريعة</title>
+<style>
+:root{
+  --bg:#0b1220; --card:#121a2b; --card2:#182238; --line:#24314a;
+  --txt:#e8eefb; --dim:#94a3b8; --acc:#22c55e; --acc2:#16a34a;
+  --red:#ef4444; --amber:#f59e0b; --blue:#3b82f6; --gold:#eab308;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0;background:var(--bg);color:var(--txt);
+  font-family:"Segoe UI",Tahoma,system-ui,-apple-system,sans-serif;font-size:15px;line-height:1.6}
+body{padding-bottom:76px}
+header{position:sticky;top:0;z-index:20;background:linear-gradient(180deg,#0d1524 0%,#0b1220 100%);
+  border-bottom:1px solid var(--line);padding:12px 14px 10px}
+h1{font-size:17px;margin:0 0 6px;display:flex;align-items:center;gap:8px}
+h1 .dot{width:9px;height:9px;border-radius:50%;background:var(--dim)}
+.h1s{font-size:12px;color:var(--dim);display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center}
+.pill{border:1px solid var(--line);border-radius:999px;padding:1px 9px;font-size:11px;background:#0f1728}
+.pill.open{color:var(--acc);border-color:#1d6b3c}
+.pill.closed{color:var(--dim)}
+.pill.err{color:var(--red);border-color:#7f2b2b}
+nav{position:fixed;bottom:0;left:0;right:0;z-index:30;display:grid;grid-template-columns:repeat(4,1fr);
+  background:#0d1524;border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom)}
+nav button{background:none;border:0;color:var(--dim);font-size:11px;padding:9px 2px 8px;font-family:inherit;cursor:pointer}
+nav button span{display:block;font-size:18px;line-height:1.2}
+nav button.active{color:var(--acc)}
+main{padding:12px}
+section{display:none}
+section.active{display:block}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px;margin-bottom:11px}
+.card h2{font-size:14px;margin:0 0 8px;display:flex;justify-content:space-between;align-items:center}
+.muted{color:var(--dim);font-size:12px}
+.kv{display:flex;justify-content:space-between;gap:10px;padding:3px 0;border-bottom:1px dashed #1c2740;font-size:13px}
+.kv:last-child{border:0}
+.kv b{font-weight:600}
+.up{color:var(--acc)} .down{color:var(--red)} .flat{color:var(--dim)}
+.msg{background:#0e1626;border:1px solid var(--line);border-radius:10px;padding:10px;
+  white-space:pre-wrap;font-size:13.5px;line-height:1.75}
+.msg .disc{display:block;margin-top:8px;padding-top:7px;border-top:1px solid var(--line);
+  color:var(--amber);font-size:11.5px;line-height:1.5}
+.btnrow{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:10px}
+button.act{border:0;border-radius:11px;padding:12px;font-size:14px;font-weight:700;font-family:inherit;cursor:pointer}
+button.yes{background:var(--acc);color:#04170c}
+button.no{background:#3a2230;color:#ffd9de;border:1px solid #6d2a3a}
+button.ghost{background:var(--card2);color:var(--txt);border:1px solid var(--line)}
+button.act:disabled{opacity:.5}
+.tag{display:inline-block;font-size:10.5px;border:1px solid var(--line);border-radius:6px;padding:1px 6px;margin:2px 0 0 4px;color:var(--dim)}
+.tag.g{color:var(--acc);border-color:#1d6b3c}.tag.r{color:var(--red);border-color:#7f2b2b}.tag.a{color:var(--amber);border-color:#7a5b16}
+table{width:100%;border-collapse:collapse;font-size:12.5px}
+th,td{padding:6px 4px;border-bottom:1px solid var(--line);text-align:right}
+th{color:var(--dim);font-weight:600;font-size:11px}
+.scroll{overflow-x:auto;-webkit-overflow-scrolling:touch}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.stat{background:var(--card2);border-radius:10px;padding:9px 11px;border:1px solid var(--line)}
+.stat .n{font-size:19px;font-weight:700;line-height:1.3}
+.stat .l{font-size:11px;color:var(--dim)}
+input,select{background:#0e1626;border:1px solid var(--line);color:var(--txt);border-radius:9px;
+  padding:10px;font-family:inherit;font-size:13px;width:100%;direction:ltr;text-align:left}
+label.f{display:block;font-size:11.5px;color:var(--dim);margin:9px 0 4px}
+.empty{text-align:center;color:var(--dim);font-size:13px;padding:26px 10px}
+.warn{background:#2a2110;border:1px solid #6b5416;color:#f5d78e;border-radius:10px;padding:9px 11px;font-size:12px;margin-bottom:10px}
+.ok{background:#0f2a1c;border:1px solid #1d6b3c;color:#9ff0c0;border-radius:10px;padding:9px 11px;font-size:12px;margin-bottom:10px}
+canvas{width:100%;height:170px;display:block}
+.toast{position:fixed;bottom:88px;left:50%;transform:translateX(-50%);background:#1b2740;border:1px solid var(--line);
+  color:var(--txt);padding:9px 16px;border-radius:10px;font-size:13px;z-index:60;opacity:0;transition:.25s;pointer-events:none}
+.toast.on{opacity:1}
+.mini{font-size:11.5px;color:var(--dim)}
+.bar{height:7px;border-radius:99px;background:#1c2740;overflow:hidden;margin-top:5px}
+.bar i{display:block;height:100%;background:var(--acc)}
+</style>
+</head>
+<body>
+<header>
+  <h1><span class="dot" id="hdot"></span> محترف تداول EGX33 - الشريعة</h1>
+  <div class="h1s">
+    <span class="pill" id="p-market">…</span>
+    <span class="pill" id="p-universe">…</span>
+    <span class="pill" id="p-conn">…</span>
+    <span class="pill" id="p-time"></span>
+  </div>
+</header>
+
+<main>
+  <!-- ============ الإشارات ============ -->
+  <section id="tab-signals" class="active">
+    <div class="card">
+      <h2>الإشارات <span class="muted" id="sig-count"></span></h2>
+      <div class="btnrow" style="grid-template-columns:1fr 1fr">
+        <button class="act ghost" onclick="loadSignals('pending')">بانتظار الموافقة</button>
+        <button class="act ghost" onclick="loadSignals('approved')">المعتمدة</button>
+      </div>
+      <div class="btnrow" style="grid-template-columns:1fr 1fr">
+        <button class="act ghost" onclick="loadSignals('rejected')">المرفوضة</button>
+        <button class="act ghost" onclick="loadSignals(null)">الكل</button>
+      </div>
+      <div id="sig-list" style="margin-top:10px"></div>
+    </div>
+    <div class="warn">كل إشارة تحتاج موافقتك قبل تنفيذها. لا يتم الشراء أو البيع تلقائيًا أبدًا.</div>
+  </section>
+
+  <!-- ============ الماسح ============ -->
+  <section id="tab-scan">
+    <div class="card">
+      <h2>الماسح الحي <span class="muted" id="scan-meta"></span></h2>
+      <button class="act ghost" style="width:100%" onclick="runScan()">تشغيل مسح الآن</button>
+      <div id="scan-out" style="margin-top:10px"></div>
+    </div>
+    <div class="card">
+      <h2>مكونات مؤشر الشريعة EGX33 <span class="muted" id="uni-meta"></span></h2>
+      <div class="scroll">
+        <table id="uni-table"><thead><tr>
+          <th>السهم</th><th>آخر إغلاق</th><th>الشمعة</th><th>تحليل</th>
+        </tr></thead><tbody></tbody></table>
+      </div>
+    </div>
+    <div class="card" id="detail-card" style="display:none">
+      <h2>تفاصيل التحليل <span class="muted" id="detail-name"></span></h2>
+      <div id="detail-body"></div>
+    </div>
+  </section>
+
+  <!-- ============ الأداء ============ -->
+  <section id="tab-perf">
+    <div class="card">
+      <h2>أداء النموذج</h2>
+      <div class="grid2" id="perf-grid"></div>
+    </div>
+    <div class="card">
+      <h2>منحنى العائد التراكمي</h2>
+      <canvas id="perf-canvas"></canvas>
+      <div class="mini" id="perf-note"></div>
+    </div>
+    <div class="card">
+      <h2>أوزان التعلّم الذاتي</h2>
+      <div id="learn-out" class="mini"></div>
+    </div>
+  </section>
+
+  <!-- ============ الإعدادات ============ -->
+  <section id="tab-set">
+    <div class="card">
+      <h2>الاتصال</h2>
+      <label class="f">عنوان الروبوت على الشبكة المحلية</label>
+      <input id="set-url" placeholder="http://192.168.1.10:8765">
+      <button class="act ghost" style="width:100%;margin-top:9px" onclick="saveUrl()">حفظ واختبار الاتصال</button>
+      <div id="set-test" class="mini" style="margin-top:8px"></div>
+    </div>
+    <div class="card">
+      <h2>حالة النظام</h2>
+      <div id="set-status"></div>
+    </div>
+    <div class="card">
+      <h2>لو «غير متصل»؟</h2>
+      <div class="mini" style="line-height:1.9">
+        1) على الكمبيوتر: افتح مجلد <b>egx33-bot</b> وشغّل <b>start_bot.bat</b> (ويندوز) أو <b>start_bot.sh</b> (لينكس/ماك) — هيطبع عنوان جاهز انسخه.<br>
+        2) أو من الطرفية: <b>python3 -m egx33bot.cli serve</b><br>
+        3) التليفون والكمبيوتر لازم على <b>نفس الراوتر</b> (يعني مفيش بيانات موبايل فاضية).<br>
+        4) جرّب تفتح في متصفح التليفون: <b>http://IP:8765/api/status</b> — لازم يطلع JSON.<br>
+        5) لو الرابتور نار: اسمح للمنفذ 8765 في فايروول ويندوز / راوتر.
+      </div>
+      <button class="act ghost" style="width:100%;margin-top:9px" onclick="loadStatus()">إعادة المحاولة</button>
+    </div>
+    <div class="card">
+      <h2>تنبيه</h2>
+      <div class="warn" id="set-disc"></div>
+    </div>
+  </section>
+</main>
+
+<nav>
+  <button class="active" data-tab="signals" onclick="tab('signals')"><span>🔔</span>الإشارات</button>
+  <button data-tab="scan" onclick="tab('scan')"><span>📡</span>الماسح</button>
+  <button data-tab="perf" onclick="tab('perf')"><span>📈</span>الأداء</button>
+  <button data-tab="set" onclick="tab('set')"><span>⚙️</span>الإعدادات</button>
+</nav>
+
+<div class="toast" id="toast"></div>
+
+<script>
+/* ==================== الاتصال ==================== */
+var SAVED_URL = localStorage.getItem('egx33_url') || '';
+/* داخل المتصفح: استخدم نفس العنوان الذي جُلبت منه الصفحة.
+   داخل التطبيق (file://): استخدم العنوان الذي حدده المستخدم على الشبكة المحلية. */
+var BASE = (location.protocol === 'file:')
+  ? (SAVED_URL || 'http://192.168.1.10:8765')
+  : (SAVED_URL || location.origin);
+var OFFLINE = false;
+
+/* جسر أندرويد (لو موجود) نستخدمه لتفادي CORS */
+function nativeGet(url){
+  return new Promise(function(resolve,reject){
+    if (typeof AndroidBridge === 'undefined'){ reject(new Error('no-bridge')); return; }
+    var id = 'r'+Math.random().toString(36).slice(2);
+    window.__pending = window.__pending || {};
+    window.__pending[id] = {resolve:resolve, reject:reject};
+    try { AndroidBridge.get(id, url); } catch(e){ reject(e); }
+    setTimeout(function(){ if(window.__pending[id]){ delete window.__pending[id]; reject(new Error('timeout')); } }, 20000);
+  });
+}
+window.__onFetch = function(id, body, err){
+  var p = window.__pending && window.__pending[id];
+  if(!p) return;
+  delete window.__pending[id];
+  if(err){ p.reject(new Error(err)); return; }
+  try { p.resolve(JSON.parse(body)); } catch(e){ p.reject(new Error('bad-json')); }
+};
+
+function api(path, opts){
+  opts = opts || {};
+  var url = BASE.replace(/\/$/,'') + path;
+  var init = {method: opts.method || 'GET', headers:{'Content-Type':'application/json'}};
+  if (opts.body){ init.body = JSON.stringify(opts.body); }
+  if (typeof AndroidBridge !== 'undefined'){
+    /* الجسر الأصلي بيشغّل الطلب بره المتصفح — لا مشاكل CORS، وبيدي الخطأ الحقيقي */
+    return nativeGet(url).catch(function(e){ throw new Error(diagnose(e.message)); });
+  }
+  return fetch(url, init).then(function(r){ return r.json(); })
+    .catch(function(e){ throw new Error(diagnose(e.message)); });
+}
+
+/* تشخيص سبب فشل الاتصال بشكل مفهوم */
+function diagnose(msg){
+  msg = String(msg||'').toLowerCase();
+  if (msg.indexOf('refused')>=0) return 'الرابط موجود بس مفيش خدمة عنده — شغّل الروبوت على الكمبيوتر: python3 -m egx33bot.cli serve';
+  if (msg.indexOf('timeout')>=0 || msg.indexOf('timed out')>=0) return 'انتهت المهلة — الجهاز مش شايف الكمبيوتر على الشبكة. تأكد إن التليفون والكمبيوتر على نفس الراوتر وإن الفايروول مانعش المنفذ 8765.';
+  if (msg.indexOf('host')>=0 || msg.indexOf('unreachable')>=0 || msg.indexOf('name')>=0) return 'مش لاقي العنوان — IP مكتوب غلط. شغّل start_bot.bat (ويندوز) أو start_bot.sh ويطبعلك العنوان الصح.';
+  if (msg.indexOf('failed to fetch')>=0) return 'فشل الاتصال بالخدمة — شغّل الروبوت على الكمبيوتر وتأكد إن العنوان هو IP الجهاز نفسه.';
+  return 'تعذّر الاتصال ('+msg+') — شغّل الروبوت وتأكد من الشبكة والمنفذ 8765.';
+}
+
+function toast(msg){
+  var t = document.getElementById('toast');
+  t.textContent = msg; t.classList.add('on');
+  setTimeout(function(){ t.classList.remove('on'); }, 2600);
+}
+
+function tab(name){
+  ['signals','scan','perf','set'].forEach(function(t){
+    document.getElementById('tab-'+t).classList.toggle('active', t===name);
+    document.querySelector('nav button[data-tab="'+t+'"]').classList.toggle('active', t===name);
+  });
+  if(name==='perf') loadPerf();
+  if(name==='scan') loadUniverse();
+  if(name==='set') loadStatus();
+}
+
+/* ==================== الحالة ==================== */
+function loadStatus(){
+  api('/api/status').then(function(s){
+    if(!s || s.error){ OFFLINE=true; setConn('offline'); return; }
+    OFFLINE=false;
+    var m = document.getElementById('p-market');
+    m.textContent = 'السوق: ' + (s.market_state_ar||'');
+    m.className = 'pill ' + (s.market_state==='open'?'open':'closed');
+    document.getElementById('p-universe').textContent =
+      (s.universe&&s.universe.count? s.universe.count+' سهم' : '—') +
+      (s.universe&&s.universe.as_of? ' · تحديث '+s.universe.as_of : '');
+    setConn('ok');
+    document.getElementById('p-time').textContent = s.now_cairo||'';
+    document.getElementById('set-disc').textContent = s.disclaimer||'';
+    var html='';
+    html += kv('حالة السوق', (s.market_state_ar||'') + ' — ' + (s.market_state||''));
+    html += kv('المؤشر', (s.universe&&s.universe.index_name_ar)||'—');
+    html += kv('عدد المكونات', (s.universe&&s.universe.count)||0);
+    html += kv('آخر تحديث للقائمة', (s.universe&&s.universe.as_of)||'—');
+    html += kv('مصدر القائمة', (s.universe&&s.universe.source)||'—');
+    html += kv('أحدث شمعة مخزّنة', (s.data&&s.data.latest_bar)||'—');
+    html += kv('تليجرام', s.telegram ? (s.telegram.mode==='telegram'? 'مفعّل':'غير مفعّل (dry-run)') : '—');
+    if(s.telegram && s.telegram.last_error) html += kv('خطأ تليجرام', s.telegram.last_error);
+    html += kv('إجمالي الإشارات', (s.counts&&s.counts.total_signals)||0);
+    html += kv('بانتظار الموافقة', (s.counts&&s.counts.pending)||0);
+    if(s.universe && s.universe.warnings && s.universe.warnings.length){
+      html += '<div class="warn" style="margin-top:8px">' + s.universe.warnings.join('<br>') + '</div>';
+    }
+    document.getElementById('set-status').innerHTML = html;
+  }).catch(function(e){ OFFLINE=true; setConn('offline');
+    document.getElementById('set-status').innerHTML = '<div class="warn">'+e.message+'</div>'; });
+}
+function setConn(s){
+  var el = document.getElementById('p-conn');
+  el.textContent = s==='ok'? 'متصل' : 'غير متصل';
+  el.className = 'pill ' + (s==='ok'?'open':'err');
+}
+function kv(k,v){ return '<div class="kv"><span>'+k+'</span><b>'+v+'</b></div>'; }
+
+/* ==================== الإشارات ==================== */
+var curStatus = 'pending';
+function loadSignals(status){
+  curStatus = status;
+  var url = '/api/signals?limit=100' + (status? '&status='+status : '');
+  api(url).then(function(r){
+    var list = (r && r.signals) || [];
+    document.getElementById('sig-count').textContent = list.length + ' إشارة';
+    var box = document.getElementById('sig-list');
+    if(!list.length){ box.innerHTML = '<div class="empty">لا توجد إشارات في هذه الحالة</div>'; return; }
+    box.innerHTML = list.map(sigCard).join('');
+  }).catch(function(e){
+    document.getElementById('sig-list').innerHTML = '<div class="empty">تعذّر تحميل الإشارات: '+e.message+'</div>';
+  });
+}
+function sigCard(s){
+  var dir = s.direction==='BUY'? 'شراء':'بيع';
+  var cls = s.direction==='BUY'? 'g':'r';
+  var statusAr = {pending:'بانتظار الموافقة', approved:'معتمدة', rejected:'مرفوضة',
+                  executed:'منفّذة', expired:'انتهت صلاحيتها', cancelled:'ملغاة'}[s.status] || s.status||'';
+  var tools = (s.tools||[]).map(function(t){ return '<span class="tag">'+t+'</span>'; }).join('');
+  var rr = (s.rr!=null? s.rr : '—');
+  var out = '';
+  out += '<div class="card" style="margin-bottom:11px">';
+  out += '<div style="display:flex;justify-content:space-between;align-items:center">';
+  out += '<b>'+(s.name_ar||s.ticker)+' <span class="mini">'+s.ticker+'</span></b>';
+  out += '<span class="tag '+cls+'">'+dir+'</span></div>';
+  out += '<div class="mini" style="margin-top:4px">'+ (s.session||'') +' · درجة '+(s.score!=null?s.score.toFixed(2):'—')+
+         ' · عائد/مخاطرة '+rr+' · الحالة: '+statusAr+'</div>';
+  out += '<div class="msg">'+ esc(s.message||'') +'</div>';
+  if((s.tools||[]).length){ out += '<div style="margin-top:7px">'+tools+'</div>'; }
+  if(s.status==='pending'){
+    out += '<div class="btnrow"><button class="act yes" onclick="approve('+s.id+')">أوافق</button>'+
+           '<button class="act no" onclick="reject('+s.id+')">لا أوافق</button></div>';
+  } else if(s.status==='executed'){
+    out += '<div class="ok" style="margin-top:9px">تم الاعتماد · النتيجة: '+(s.outcome||'قيد التقييم')+
+           (s.ret_pct!=null? ' ('+s.ret_pct+'%)':'')+'</div>';
+  }
+  out += '</div>';
+  return out;
+}
+function esc(t){ return String(t==null?'':t).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
+function approve(id){
+  api('/api/approve',{method:'POST', body:{id:id}}).then(function(r){
+    if(r && r.ok){ toast('تمت الموافقة على الإشارة #'+id); loadSignals(curStatus); loadStatus(); }
+    else toast('تعذّر: '+(r&&r.error||'خطأ'));
+  }).catch(function(e){ toast('خطأ: '+e.message); });
+}
+function reject(id){
+  api('/api/reject',{method:'POST', body:{id:id}}).then(function(r){
+    if(r && r.ok){ toast('تم رفض الإشارة #'+id); loadSignals(curStatus); loadStatus(); }
+    else toast('تعذّر: '+(r&&r.error||'خطأ'));
+  }).catch(function(e){ toast('خطأ: '+e.message); });
+}
+
+/* ==================== الماسح ==================== */
+function runScan(){
+  var box = document.getElementById('scan-out');
+  box.innerHTML = '<div class="mini">جارٍ المسح…</div>';
+  api('/api/scan').then(function(r){
+    if(r && r.ok){
+      var n = (r.created||[]).length;
+      box.innerHTML = '<div class="ok">تم المسح — إشارات جديدة: '+n+'</div>'+
+        (r.created||[]).map(function(c){ return '<div class="mini">• '+(c.name_ar||c.ticker)+' — '+
+          (c.entry_low)+'..'+(c.entry_high)+' وقف '+(c.stop)+'</div>'; }).join('');
+      if(n) loadSignals('pending');
+    } else {
+      box.innerHTML = '<div class="warn">'+((r&&r.error)||'تعذّر المسح')+'</div>';
+    }
+  }).catch(function(e){ box.innerHTML='<div class="warn">خطأ: '+e.message+'</div>'; });
+}
+function loadUniverse(){
+  api('/api/universe').then(function(r){
+    var list = (r && r.stocks) || [];
+    document.getElementById('uni-meta').textContent = list.length + ' سهم · ' + ((r&&r.as_of)||'');
+    var tb = document.querySelector('#uni-table tbody');
+    tb.innerHTML = list.map(function(s){
+      return '<tr><td>'+(s.name_ar||s.ticker)+'<div class="mini">'+s.ticker+'</div></td>'+
+             '<td>—</td><td class="mini">'+((s.last_bar)||'—')+'</td>'+
+             '<td><button class="act ghost" style="padding:5px 10px;font-size:12px" onclick="detail(\''+s.ticker+'\')">عرض</button></td></tr>';
+    }).join('');
+  }).catch(function(e){ document.getElementById('uni-meta').textContent='تعذّر: '+e.message; });
+}
+function detail(ticker){
+  document.getElementById('detail-card').style.display='block';
+  document.getElementById('detail-name').textContent = ticker;
+  document.getElementById('detail-body').innerHTML = '<div class="mini">جارٍ التحليل…</div>';
+  api('/api/analyze?ticker='+ticker).then(function(r){
+    if(!r || !r.ok){ document.getElementById('detail-body').innerHTML='<div class="warn">'+(r&&r.error||'خطأ')+'</div>'; return; }
+    var a = r.analysis, f = a.features, h='';
+    h += kv('آخر إغلاق', a.close+' ('+a.date+')');
+    h += kv('MA20 / MA50 / MA200', [a.ind.ma20,a.ind.ma50,a.ind.ma200].map(function(x){return x==null?'—':x.toFixed(2);}).join(' / '));
+    h += kv('RSI14', a.ind.rsi14==null?'—':a.ind.rsi14.toFixed(1));
+    h += kv('MACD hist', a.ind.macd_hist==null?'—':a.ind.macd_hist.toFixed(3));
+    h += kv('ATR / ATR%', (a.ind.atr||0).toFixed(2)+' / '+(f.atr_pct||0).toFixed(2)+'%');
+    h += kv('المقاومة الأقرب', f.nearest_resistance==null?'—':f.nearest_resistance);
+    h += kv('الدعم الأقرب', f.nearest_support==null?'—':f.nearest_support);
+    h += kv('موجة إليوت', a.elliott.label+' (ثقة '+a.elliott.confidence+')');
+    h += kv('احتمال صعود الشمعة', f.p_up==null?'—':(f.p_up*100).toFixed(1)+'%');
+    h += kv('سيولة (ADTV)', Math.round((a.liquidity.adtv||0)/1e6)+' مليون · '+(a.liquidity.passes?'مقبولة':'مرفوضة'));
+    var pats = (a.patterns.bullish||[]).concat(a.patterns.bearish||[]).map(function(p){
+      return '<span class="tag '+(p.direction==='bull'?'g':'r')+'">'+p.name_ar+'</span>'; }).join('') || '<span class="mini">لا نمط واضح</span>';
+    h += '<div style="margin-top:8px">'+pats+'</div>';
+    var fc = a.forecast.analog||{};
+    if(fc.ok) h += '<div class="mini" style="margin-top:8px">تشابه تاريخي: '+fc.used+' حالة من '+fc.samples+' · دقة '+((fc.hit_rate||0)*100).toFixed(0)+'% · متوسط التغير التالي '+(fc.avg_next_ret_pct||0).toFixed(2)+'%</div>';
+    document.getElementById('detail-body').innerHTML = h;
+    document.getElementById('detail-card').scrollIntoView({behavior:'smooth'});
+  }).catch(function(e){ document.getElementById('detail-body').innerHTML='<div class="warn">خطأ: '+e.message+'</div>'; });
+}
+
+/* ==================== الأداء ==================== */
+function loadPerf(){
+  api('/api/performance').then(function(r){
+    if(!r){ document.getElementById('perf-grid').innerHTML='<div class="empty">لا توجد بيانات</div>'; return; }
+    var s = r.signals||{};
+    var cells = [
+      ['إجمالي الإشارات', s.total_signals||0],
+      ['نسبة النجاح', s.win_rate!=null? (s.win_rate*100).toFixed(1)+'%':'—'],
+      ['متوسط العائد', s.avg_ret!=null? s.avg_ret+'%':'—'],
+      ['أقصى سلسلة خسائر', s.max_consecutive_losses||0],
+      ['أقصى تراجع', s.max_drawdown_pct!=null? s.max_drawdown_pct+'%':'—'],
+      ['بانتظار الموافقة', s.pending||0]
+    ];
+    document.getElementById('perf-grid').innerHTML = cells.map(function(c){
+      return '<div class="stat"><div class="n">'+c[1]+'</div><div class="l">'+c[0]+'</div></div>'; }).join('');
+
+    var recent = (s.recent||[]).slice().reverse();
+    var eq=[100]; recent.forEach(function(x){ if(x.ret_pct!=null) eq.push(eq[eq.length-1]*(1+x.ret_pct/100)); });
+    draw(eq);
+
+    var L = r.learning||{};
+    var lh = '';
+    if(L.top_rules && L.top_rules.length){
+      lh += '<b>أقوى القواعد (مرفوعة):</b><br>';
+      L.top_rules.forEach(function(x){ lh += '• '+x.key+' = '+Number(x.weight).toFixed(2)+' ('+x.samples+' عينة)<br>'; });
+    }
+    if(L.bottom_rules && L.bottom_rules.length){
+      lh += '<br><b>أضعف القواعد (مخفّضة):</b><br>';
+      L.bottom_rules.forEach(function(x){ lh += '• '+x.key+' = '+Number(x.weight).toFixed(2)+' ('+x.samples+' عينة)<br>'; });
+    }
+    if(!lh) lh = 'لم تتجمع نتائج كافية بعد لتعديل الأوزان (المطلوب '+ (L.min_samples||25) +' عينة).';
+    document.getElementById('learn-out').innerHTML = lh;
+  }).catch(function(e){
+    document.getElementById('perf-grid').innerHTML='<div class="empty">تعذّر: '+e.message+'</div>';
+  });
+}
+function draw(eq){
+  var cv = document.getElementById('perf-canvas'); if(!cv) return;
+  var dpr = window.devicePixelRatio||1;
+  var w = cv.clientWidth, h = 170;
+  cv.width = w*dpr; cv.height = h*dpr;
+  var ctx = cv.getContext('2d'); ctx.setTransform(dpr,0,0,dpr,0,0);
+  ctx.clearRect(0,0,w,h);
+  if(eq.length<2) return;
+  var mn=Math.min.apply(null,eq), mx=Math.max.apply(null,eq);
+  if(mx===mn){ mx=mn+1; }
+  ctx.strokeStyle='#24314a'; ctx.beginPath(); ctx.moveTo(0,h-0.5); ctx.lineTo(w,h-0.5); ctx.stroke();
+  ctx.beginPath();
+  eq.forEach(function(v,i){
+    var x = i/(eq.length-1)*(w-4)+2;
+    var y = h-6-((v-mn)/(mx-mn))*(h-16);
+    if(i===0) ctx.moveTo(x,y); else ctx.lineTo(x,y);
+  });
+  ctx.strokeStyle= eq[eq.length-1]>=100? '#22c55e':'#ef4444'; ctx.lineWidth=2; ctx.stroke();
+  ctx.fillStyle='#94a3b8'; ctx.font='11px sans-serif';
+  ctx.fillText(mx.toFixed(1)+'%',4,12); ctx.fillText(mn.toFixed(1)+'%',4,h-8);
+  document.getElementById('perf-note').textContent = 'محاكاة على إغلاق الصفقات المسجّلة: '+eq[eq.length-1].toFixed(1)+'%';
+}
+
+/* ==================== الإعدادات ==================== */
+function saveUrl(){
+  var v = (document.getElementById('set-url').value||'').trim();
+  if(v){ localStorage.setItem('egx33_url', v); BASE = v; }
+  document.getElementById('set-test').textContent = 'جارٍ الاختبار…';
+  api('/api/status').then(function(){ document.getElementById('set-test').innerHTML='<span class="up">✅ الاتصال ناجح</span>'; loadStatus(); })
+   .catch(function(e){ document.getElementById('set-test').innerHTML='<span class="down">❌ '+e.message+'</span>'; });
+}
+
+/* ==================== الإقلاع ==================== */
+document.addEventListener('DOMContentLoaded', function(){
+  document.getElementById('set-url').value = BASE;
+  loadStatus();
+  loadSignals('pending');
+  setInterval(loadStatus, 60000);
+  setInterval(function(){ if(document.getElementById('tab-signals').classList.contains('active')) loadSignals(curStatus); }, 45000);
+});
+</script>
+</body>
+</html>

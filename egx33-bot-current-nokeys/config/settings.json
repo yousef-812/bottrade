@@ -1,0 +1,159 @@
+{
+  "meta": {
+    "name": "محترف تداول EGX33 - الشريعة",
+    "version": "1.0.0",
+    "description": "بوت تحليل وإشارات على أسهم مؤشر الشريعة EGX33 — لا ينفّذ شراء/بيع بدون موافقة المستخدم"
+  },
+  "universe": {
+    "index": "EGX_SHARIAH",
+    "index_name_ar": "مؤشر الشريعة EGX33",
+    "source_url": "https://www.egx.com.eg/ar/currentindexconstituntes.aspx?type=22&nav=22",
+    "file": "config/universe_egx33.csv",
+    "auto_update_days": 30,
+    "update_command": "python -m egx33bot.cli universe update"
+  },
+  "session": {
+    "open": "10:00",
+    "close": "14:30",
+    "preopen": "09:30",
+    "halt_soft_pct": 10.0,
+    "halt_soft_minutes": 10,
+    "halt_hard_pct": 20.0,
+    "holidays": []
+  },
+  "data": {
+    "provider": "younit",
+    "daily_years": 5,
+    "history_range": "5y",
+    "intraday_interval": "5m",
+    "intraday_range": "1d",
+    "refresh_seconds": 900,
+    "max_bar_age_days": 4,
+    "warn_on_delayed_data": true,
+    "fill_gap": true,
+    "fill_gap_source": "younit"
+  },
+  "liquidity": {
+    "min_adtv_egp": 5000000,
+    "min_avg_volume_shares": 50000,
+    "min_turnover_egp": 2000000
+  },
+  "indicators": {
+    "rsi_period": 14,
+    "rsi_oversold": 30,
+    "rsi_overbought": 70,
+    "macd_fast": 12,
+    "macd_slow": 26,
+    "macd_signal": 9,
+    "atr_period": 14,
+    "bb_period": 20,
+    "bb_std": 2.0,
+    "volume_ma": 20
+  },
+  "structure": {
+    "pivot_lookback": 2,
+    "sr_cluster_atr_mult": 0.5,
+    "sr_min_touches": 2,
+    "trendline_min_touches": 3,
+    "trendline_window": 60
+  },
+  "elliott": {
+    "zigzag_atr_mult": 1.5,
+    "min_pivot_pct": 5.0,
+    "fib_wave3": 1.618,
+    "fib_wave5_a": 0.618,
+    "fib_wave5_b": 1.0
+  },
+  "forecast": {
+    "analog_window": 10,
+    "analog_k": 40,
+    "analog_min_samples": 30,
+    "blend_analog_weight": 0.6,
+    "blend_indicator_weight": 0.4
+  },
+  "signals": {
+    "min_confluence_tools": 3,
+    "require_structure_rule": true,
+    "min_score": 0.55,
+    "entry_buffer_atr": 0.25,
+    "stop_buffer_atr": 0.25,
+    "max_stop_pct": 8.0,
+    "min_rr": 2.0,
+    "max_signals_per_session": 5,
+    "max_open_positions": 8,
+    "dedupe_min_atr_shift": 0.5,
+    "max_holding_days": 10,
+    "take_profit_1_pct": 0.5,
+    "take_profit_2_pct": 1.0
+  },
+  "risk": {
+    "account_size": 653280,
+    "risk_pct_per_trade": 1.0,
+    "max_position_pct": 15.0,
+    "max_sector_pct": 40.0,
+    "min_shares": 100,
+    "max_order_value": 25000
+  },
+  "learning": {
+    "enabled": true,
+    "min_samples": 25,
+    "lr": 0.08,
+    "weight_bounds": [
+      0.4,
+      1.6
+    ],
+    "half_life_days": 60
+  },
+  "alerts": {
+    "telegram_enabled": true,
+    "env_token": "TELEGRAM_BOT_TOKEN",
+    "env_chat": "TELEGRAM_CHAT_ID",
+    "include_disclaimer": true,
+    "disclaimer": "هذه الإشارة ناتجة عن تحليل آلي وليست توصية استثمارية، والقرار والمسؤولية على المستخدم.",
+    "outbox_dir": "data/outbox"
+  },
+  "approval": {
+    "require_approval": true,
+    "auto_expire_hours": 8,
+    "allow_scan_anytime": false,
+    "server_host": "0.0.0.0",
+    "server_port": 8765,
+    "paper_broker": false
+  },
+  "paths": {
+    "db": "state/egx33.db",
+    "candles_dir": "data/candles",
+    "logs_dir": "logs",
+    "reports_dir": "reports",
+    "state_dir": "state",
+    "data": "data",
+    "universe_cache": "data/universe",
+    "outbox_dir": "data/outbox"
+  },
+  "execution": {
+    "live": false,
+    "require_live_confirm": true,
+    "max_order_value": 5000,
+    "min_order_value": 5000,
+    "max_daily_orders": 1,
+    "max_daily_sells": 2,
+    "max_daily_loss": 50,
+    "max_position_pct": 25,
+    "kill_switch_file": "state/KILL",
+    "env_kill_switch": "EGX33_KILL_SWITCH",
+    "mode": "paper",
+    "broker": "younit",
+    "env_base_url": "BROKER_BASE_URL",
+    "env_api_key": "BROKER_API_KEY",
+    "notes": "وضع حي مقصور على أوامر limit بعد موافقة صريحة + كلمة LIVE · سقف 1000 ج/أمر و2 أمر/يوم · broker=younit يحتاج TRADING_ID+API_KEY و pip install younit-sdk",
+    "younit_env": {
+      "trading_id": "TRADING_ID",
+      "api_key": "API_KEY",
+      "sdk": "pip install younit-sdk"
+    },
+    "min_lot": 1,
+    "commission_fixed": 3.0,
+    "commission_pct": 0.109,
+    "cash_buffer": 1.0
+  }
+}

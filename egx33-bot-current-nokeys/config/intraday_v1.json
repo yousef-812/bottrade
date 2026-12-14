@@ -1,0 +1,72 @@
+{
+  "strategy_id": "egx33_intraday_v1",
+  "enabled": false,
+  "mode": "paper",
+  "currency": "EGP",
+  "books": {
+    "total_egp": 1000,
+    "intraday_egp": 500,
+    "investment_egp": 500,
+    "auto_rebalance": false
+  },
+  "universe": {
+    "index": "EGX_SHARIAH",
+    "official_membership_required": true,
+    "egp_only": true,
+    "exclude_tickers": ["FAITA"],
+    "min_adtv_egp": 5000000,
+    "intraday_eligible_required": true
+  },
+  "data": {
+    "entry_timeframe": "5m",
+    "trend_timeframe": "15m",
+    "closed_bars_only": true,
+    "max_quote_age_seconds": 3,
+    "max_spread_pct": 0.30,
+    "volume_median_bars": 20,
+    "max_participation_pct": 5
+  },
+  "signal": {
+    "ema_fast": 20,
+    "ema_slow": 50,
+    "atr_period": 14,
+    "pullback_atr": 0.25,
+    "volume_multiplier": 1.5,
+    "close_position_in_bar": 0.75,
+    "max_chase_pct": 0.15,
+    "min_stop_pct": 0.35,
+    "max_stop_pct": 1.25,
+    "gross_target_r": 2.0,
+    "minimum_net_rr": 1.5,
+    "time_stop_bars": 6
+  },
+  "session": {
+    "timezone": "Africa/Cairo",
+    "last_entry": "13:00",
+    "cancel_entries_after": "13:45",
+    "flatten_after": "14:00"
+  },
+  "risk": {
+    "per_trade_egp": 2.5,
+    "daily_loss_egp": 10,
+    "strategy_stop_egp": 40,
+    "max_new_trades_per_day": 2,
+    "max_open_positions": 1,
+    "allow_all_in": false,
+    "allow_short": false,
+    "allow_leverage": false,
+    "allow_averaging_down": false
+  },
+  "execution": {
+    "order_type": "limit",
+    "entry_ttl_seconds": 60,
+    "unknown_result_action": "reconcile_do_not_retry",
+    "require_protective_order_manager": true
+  },
+  "learning": {
+    "mode": "off"
+  },
+  "news": {
+    "mode": "shadow"
+  }
+}
